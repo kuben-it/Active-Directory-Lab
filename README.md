@@ -1,24 +1,52 @@
 # Active Directory-lab
-Her finner du instruksjoner og eksempel-dokumentasjon for et Windows-basert nettverk av virtuelle maskiner ved hjelp av Active Directory Domain Services (AD DS). **Instruksjonene finner du i mappen "docs".**
 
-## Arkitektur:
-### Maskin 1. Domain Controller (DC1)
-* OS: Windows Server
-* Tjenester/roller: Active Directory, DNS, DHCP
-* IP: 192.168.10.1
+Du skal bygge et lite bedriftsnettverk i Hyper-V: en **server** som styrer alt, og en **PC** som en ansatt bruker. Til slutt kan du logge inn på PC-en med en brukerkonto som ligger på serveren, og styre hva brukeren får gjøre.
 
-### Maskin 2. Klient (CL1)
-* OS: Windows 10
-* Tjenester/roller: DHCP-klienter, domene-medlemmer
-* IP range: 192.168.10.100-200
+## Hva du bygger
 
-### Virtuelt nettverk
-* Private virtuell switch
+```
+        Virtuell switch (Private)
+      ┌───────────┴───────────┐
+   DC1 (server)        CL1 (Klient)
+  Windows Server         Windows 10
+  Statisk IP             Får IP fra DC1
+  192.168.10.1           (192.168.10.100–200)
+```
 
-## Læringsmål
-Begreper du kan bruke og forklare når du har satt opp ditt eget system:
+| Maskin | Rolle | Tjenester |
+|---|---|---|
+| **DC1** | Domenekontroller | Active Directory, DNS, DHCP |
+| **CL1** | Klient (ansattes PC) | Medlem av domenet `minbedrift.local` |
+
+Før du begynner trenger du ISO-filer for Windows Server og Windows 10. Spør læreren hvis du har dem.
+
+## Slik gjør du det
+
+Ta delene i rekkefølge (de ligger også under /docs):
+
+1. [Hyper-V og virtuell switch](docs/1.%20Hyper-V%20og%20virtuell%20switch.md): gjør klar maskinen
+2. [Domenekontroller](docs/2.%20Domenekontroller%20(Windows%20Server).md): sett opp DC1
+3. [DHCP](docs/3.%20DHCP.md): la DC1 dele ut IP-adresser
+4. [Brukeradministrasjon](docs/4.%20Brukeradministrasjon.md): brukere, OU-er og din første GPO
+5. [Klienter](docs/5.%20Klienter.md): sett opp CL1 og meld den inn i domenet
+6. [Testing](docs/6.%20Testing.md): sjekk at alt virker
+
+## Du er ferdig når
+
+- [ ] CL1 har fått IP-adresse fra DC1
+- [ ] CL1 er med i domenet
+- [ ] Du kan logge inn på CL1 som en vanlig domenebruker
+- [ ] En GPO virker (f.eks. Kontrollpanel er blokkert)
+- [ ] Du har skrevet din egen [tekniske dokumentasjon](docs/teknisk%20dokumentasjon.md)
+
+## Begreper du lærer
 * AD, AD DS, DC
 * DNS, DHCP
 * Group Policy, Group Policy Object, Organizational Unit
 * Brukeradministrasjon
 * Tilgangsstyring
+
+## Tips
+* Se [feilsøking](docs/troubleshooting.md) hvis du står fast. Spør medelever, KI, og lærer.
+* 💡 Lag et **checkpoint** i Hyper-V før du gjør noe du er usikker på.
+* Dette er ekstremt relevant for fagbrev i IT-drift, særlig hvis du vil jobbe mer teknisk.
