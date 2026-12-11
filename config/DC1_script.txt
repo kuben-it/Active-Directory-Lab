@@ -1,5 +1,5 @@
 #
-# Windows PowerShell script for AD DS Deployment
+# Windows PowerShell script for AD DS Deployment. Ignorer denne hvis du ikke vet hva det er.
 #
 
 Import-Module ADDSDeployment
