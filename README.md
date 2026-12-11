@@ -35,7 +35,7 @@ Ta delene i rekkefølge (de ligger også under /docs):
 - [ ] CL1 er med i domenet
 - [ ] Du kan logge inn på CL1 med en domenebruker
 - [ ] En GPO virker (f.eks. Kontrollpanel er blokkert)
-- [ ] Du har skrevet din egen [tekniske dokumentasjon](docs/teknisk%20dokumentasjon.md)
+- [ ] Du har skrevet din egen tekniske dokumentasjon med innlogginger, IPer, og annen viktig informasjon.
 
 ## Begreper du lærer
 * AD, AD DS, DC
