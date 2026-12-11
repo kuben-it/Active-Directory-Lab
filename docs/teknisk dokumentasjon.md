@@ -1,3 +1,5 @@
+Her er oppsettet mitt. Du burde lage noe lignende for din egen AD-lab.
+
 Server-VM:
 * Name: DC1
 * brukernavn: Administrator
@@ -5,7 +7,7 @@ Server-VM:
 * IP: 192.168.10.1
 * Subnet: 255.255.255.0
 * Gateway: 192.168.10.1 (seg selv)
-* DNS: 127.0.0.1 (setter opp DNS på denne senere)
+* DNS: 127.0.0.1
 * DSRM password: ***
 * domenenavn: minbedrift.local
 
