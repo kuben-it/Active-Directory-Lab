@@ -16,24 +16,24 @@ Her lærer du å bygge et lite bedriftsnettverk i Hyper-V: en **server** som sty
 └────────────────────────────┘   └────────────────────────────┘
 ```
 
-Før du begynner trenger du ISO-filer for Windows Server og Windows 10. Spør læreren hvis du har dem.
+Før du begynner trenger du ISO-filer for Windows Server og Windows 10. Spør en lærer hvis du ikke har dem.
 
 ## Slik gjør du det
 
 Ta delene i rekkefølge (de ligger også under /docs):
 
-1. [Hyper-V og virtuell switch](docs/1.%20Hyper-V%20og%20virtuell%20switch.md): gjør klar maskinen
-2. [Domenekontroller](docs/2.%20Domenekontroller%20(Windows%20Server).md): sett opp DC1
+1. [Hyper-V og virtuell switch](docs/1.%20Hyper-V%20og%20virtuell%20switch.md): sette opp Hyper-V og virtuell svitsj
+2. [Domenekontroller](docs/2.%20Domenekontroller%20(Windows%20Server).md): sett opp DC1 (serveren)
 3. [DHCP](docs/3.%20DHCP.md): la DC1 dele ut IP-adresser
-4. [Brukeradministrasjon](docs/4.%20Brukeradministrasjon.md): brukere, OU-er og din første GPO
-5. [Klienter](docs/5.%20Klienter.md): sett opp CL1 og meld den inn i domenet
+4. [Brukeradministrasjon](docs/4.%20Brukeradministrasjon.md): Active Directory-funksjoner: brukere, OU-er og din første GPO
+5. [Klienter](docs/5.%20Klienter.md): sett opp klient-maskinen (CL1) og meld den inn i domenet
 6. [Testing](docs/6.%20Testing.md): sjekk at alt virker
 
 ## Du er ferdig når
 
 - [ ] CL1 har fått IP-adresse fra DC1
 - [ ] CL1 er med i domenet
-- [ ] Du kan logge inn på CL1 som en vanlig domenebruker
+- [ ] Du kan logge inn på CL1 med en domenebruker
 - [ ] En GPO virker (f.eks. Kontrollpanel er blokkert)
 - [ ] Du har skrevet din egen [tekniske dokumentasjon](docs/teknisk%20dokumentasjon.md)
 
