@@ -1,22 +1,20 @@
 # Active Directory-lab
 
-Du skal bygge et lite bedriftsnettverk i Hyper-V: en **server** som styrer alt, og en **PC** som en ansatt bruker. Til slutt kan du logge inn på PC-en med en brukerkonto som ligger på serveren, og styre hva brukeren får gjøre.
+Her lærer du å bygge et lite bedriftsnettverk i Hyper-V: en **server** som styrer alt, og en **PC** som de ansatte bruker. Til slutt kan du logge inn på PC-en med ulike brukerkontoer, og serveren styrer hva brukerne får gjøre.
 
 ## Hva du bygger
-
 ```
-        Virtuell switch (Private)
-      ┌───────────┴───────────┐
-   DC1 (server)        CL1 (Klient)
-  Windows Server         Windows 10
-  Statisk IP             Får IP fra DC1
-  192.168.10.1           (192.168.10.100–200)
+                   Virtuell switch (Private)
+               ┌───────────────┴────────────────┐
+┌──────────────┴─────────────┐   ┌──────────────┴─────────────┐
+│ DC1 (server-VM)            │   │ CL1 (klient-VM)            │
+│ Windows Server             │   │ Windows 10 Pro             │
+│ Kjører AD, DNS, og DHCP.   |---| Bruker tjenestene fra DC1. |
+| Styrer mindbedrift.local.  │   │ Medlem av minbedrift.local │
+│ Statisk IP 192.168.10.1    │   │ Får IP fra DC1:            │
+│                            │   │ 192.168.10.100–200         │
+└────────────────────────────┘   └────────────────────────────┘
 ```
-
-| Maskin | Rolle | Tjenester |
-|---|---|---|
-| **DC1** | Domenekontroller | Active Directory, DNS, DHCP |
-| **CL1** | Klient (ansattes PC) | Medlem av domenet `minbedrift.local` |
 
 Før du begynner trenger du ISO-filer for Windows Server og Windows 10. Spør læreren hvis du har dem.
 
